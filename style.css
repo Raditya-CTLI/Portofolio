@@ -1,0 +1,199 @@
+/* Variabel CSS untuk kemudahan mengubah tema */
+:root {
+    --primary-color: #3498db; /* Biru */
+    --secondary-color: #2ecc71; /* Hijau */
+    --background-light: #f4f4f4;
+    --text-color-light: #333;
+    --card-background-light: #fff;
+    --border-color: #ddd;
+}
+
+/* Tema gelap (dark mode) */
+body.dark-mode {
+    --primary-color: #9b59b6; /* Ungu */
+    --secondary-color: #34495e; /* Abu-abu tua */
+    --background-light: #2c3e50;
+    --text-color-light: #ecf0f1;
+    --card-background-light: #34495e;
+    --border-color: #446688;
+}
+
+/* Reset CSS dasar */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    color: var(--text-color-light);
+    background: var(--background-light);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+    overflow: hidden;
+}
+
+/* Header dan Navigasi */
+.main-header {
+    background: var(--primary-color);
+    color: #fff;
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.main-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.main-header nav a {
+    color: #fff;
+    text-decoration: none;
+    text-transform: uppercase;
+    margin-left: 20px;
+    padding: 5px;
+    transition: color 0.3s;
+}
+
+.main-header nav a:hover {
+    color: var(--secondary-color);
+}
+
+#theme-toggle {
+    padding: 8px 15px;
+    background: var(--secondary-color);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    margin-left: 20px;
+}
+
+/* Bagian (Sections) Umum */
+.section {
+    padding: 60px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.section h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    color: var(--primary-color);
+    font-size: 2.5rem;
+}
+
+/* Bagian Proyek */
+.project-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.project-card {
+    background: var(--card-background-light);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 350px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid var(--border-color);
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+
+.project-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.project-card a {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--secondary-color);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Bagian Kontak (Form) */
+#contact-form label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+#contact-form input[type="text"],
+#contact-form input[type="email"],
+#contact-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background: var(--card-background-light); /* Agar input juga menyesuaikan tema */
+    color: var(--text-color-light);
+}
+
+#contact-form button[type="submit"] {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    background: var(--primary-color);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 20px;
+    font-size: 1.1rem;
+    transition: background-color 0.3s;
+}
+
+#contact-form button[type="submit"]:hover {
+    background: #2980b9; /* Warna sedikit lebih gelap saat hover */
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px 0;
+    background: var(--primary-color);
+    color: #fff;
+}
+
+/* Responsif untuk layar kecil */
+@media (max-width: 768px) {
+    .main-header .container {
+        flex-direction: column;
+    }
+
+    .main-header nav {
+        margin-top: 15px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .main-header nav a, #theme-toggle {
+        margin: 5px 0;
+    }
+
+    .project-card {
+        max-width: none; /* Ambil lebar penuh di layar kecil */
+    }
+}
